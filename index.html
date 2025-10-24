@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Steam Games - Best Prices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .games-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .games-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-info h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .game-price {
+            font-size: 1.8em;
+            color: #4ade80;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .contact-section {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 2em;
+        }
+
+        .contact-text {
+            text-align: left;
+        }
+
+        .contact-text strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        /* ============================================ */
+        /* EDIT YOUR CONTACT INFORMATION BELOW THIS LINE */
+        /* ============================================ */
+        
+        .editable-email::after {
+            content: "your.email@example.com";
+        }
+
+        .editable-discord::after {
+            content: "YourDiscord#1234";
+        }
+
+        .editable-telegram::after {
+            content: "@YourTelegram";
+        }
+
+        .editable-whatsapp::after {
+            content: "+1 234 567 8900";
+        }
+
+        /* ============================================ */
+        /* EDIT YOUR CONTACT INFORMATION ABOVE THIS LINE */
+        /* ============================================ */
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .tagline {
+                font-size: 1em;
+            }
+
+            .games-section, .contact-section {
+                padding: 20px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Premium Steam Games</h1>
+            <p class="tagline">Get Your Favorite Games at Unbeatable Prices!</p>
+        </header>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Delivery</h3>
+                <p>Receive your game keys within minutes of purchase</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Best Prices</h3>
+                <p>Competitive pricing on all popular titles</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>100% Secure</h3>
+                <p>Guaranteed authentic Steam keys</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Special Deals</h3>
+                <p>Regular discounts and bundle offers</p>
+            </div>
+        </div>
+
+        <div class="games-section">
+            <h2>Popular Games Available</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-image">🎯</div>
+                    <div class="game-info">
+                        <h3>AAA Action Games</h3>
+                        <p>Latest blockbuster action titles</p>
+                        <div class="game-price">$XX.XX</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🏎️</div>
+                    <div class="game-info">
+                        <h3>Racing Games</h3>
+                        <p>High-speed racing experiences</p>
+                        <div class="game-price">$XX.XX</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">⚔️</div>
+                    <div class="game-info">
+                        <h3>RPG Adventures</h3>
+                        <p>Epic role-playing games</p>
+                        <div class="game-price">$XX.XX</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🎮</div>
+                    <div class="game-info">
+                        <h3>Indie Favorites</h3>
+                        <p>Top-rated indie titles</p>
+                        <div class="game-price">$XX.XX</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🌍</div>
+                    <div class="game-info">
+                        <h3>Open World</h3>
+                        <p>Explore massive game worlds</p>
+                        <div class="game-price">$XX.XX</div>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">👾</div>
+                    <div class="game-info">
+                        <h3>Multiplayer Games</h3>
+                        <p>Play with friends online</p>
+                        <div class="game-price">$XX.XX</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2>📞 Contact Me</h2>
+            <p style="margin-bottom: 30px; font-size: 1.2em;">Get in touch to purchase games or ask questions!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-text">
+                        <strong>Email</strong>
+                        <span class="editable-email"></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-text">
+                        <strong>Discord</strong>
+                        <span class="editable-discord"></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✈️</div>
+                    <div class="contact-text">
+                        <strong>Telegram</strong>
+                        <span class="editable-telegram"></span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-text">
+                        <strong>WhatsApp</strong>
+                        <span class="editable-whatsapp"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Premium Steam Games. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
